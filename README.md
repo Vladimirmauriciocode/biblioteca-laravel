@@ -19,7 +19,7 @@ Este sistema fue desarrollado como proyecto profesional para portafolio.
 - Control de stock
 - Relación con categorías
 
-### 📂 Categorías
+###  Categorías
 - Gestión completa de categorías
 
 ### 📖 Préstamos
@@ -27,7 +27,7 @@ Este sistema fue desarrollado como proyecto profesional para portafolio.
 - Devolución de libros
 - Control de disponibilidad
 
-### 📌 Reservas
+###  Reservas
 - Reservar libros sin stock
 - Gestión de estado
 
@@ -49,7 +49,7 @@ Este sistema fue desarrollado como proyecto profesional para portafolio.
 
 ---
 
-## 🛠️ Tecnologías
+## Tecnologías
 
 - Laravel 12
 - PHP 8
@@ -85,7 +85,7 @@ php artisan serve
 
 ---
 
-## 👤 Credenciales de prueba
+##  Credenciales de prueba
 
 Admin:
 email: juan2@gmail.com 
@@ -97,6 +97,6 @@ password: 12345678
 
 ---
 
-## 📌 Autor
+##  Autor
 
-Desarrollado por Vladimir Arce como proyecto de portafolio para primer empleo en desarrollo de software.
+Desarrollado por Vladimir Arce como proyecto un sistema de gestión de libros para una biblioteca. 
