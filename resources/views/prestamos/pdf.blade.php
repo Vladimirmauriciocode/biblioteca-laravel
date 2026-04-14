@@ -35,7 +35,7 @@
 
 <body>
 
-<h2>📊 Reporte de Préstamos</h2>
+<h2>Reporte de Préstamos</h2>
 
 <table>
     <thead>

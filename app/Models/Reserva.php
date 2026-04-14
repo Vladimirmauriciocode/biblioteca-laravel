@@ -15,13 +15,13 @@ class Reserva extends Model
         'estado'
     ];
 
-    // 🔗 Relación con usuario
+    // Relación con usuario
     public function user()
     {
         return $this->belongsTo(User::class);
     }
 
-    // 🔗 Relación con libro
+    // Relación con libro
     public function libro()
     {
         return $this->belongsTo(Libro::class);

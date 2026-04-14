@@ -2,15 +2,17 @@
 
 @section('content')
 
-<h2 class="mb-4">📖 Gestión de Préstamos</h2> 
+<h2 class="mb-4">Gestión de Préstamos</h2> 
 
 <a href="{{ route('prestamos.pdf') }}" class="btn btn-danger mb-3">
-    📄 Descargar PDF
+    Descargar PDF
 </a>
 
+@if(auth()->user()->role == 'admin')
 <a href="{{ route('prestamos.create') }}" class="btn btn-primary mb-3">
-    ➕ Nuevo Préstamo
+    Nuevo Préstamo
 </a>
+@endif
 
 <table class="table table-striped table-hover shadow">
     <thead class="table-dark">
@@ -38,7 +40,7 @@
                 : '---' }}
             </td>
 
-            {{-- 🎨 ESTADO CON COLOR --}}
+            {{--  ESTADO CON COLOR --}}
             <td>
                 @if($p->estado == 'prestado')
                     <span class="badge bg-warning text-dark">Prestado</span>
@@ -49,7 +51,7 @@
 
             <td>
 
-                {{-- ✅ BOTÓN DEVOLVER --}}
+                {{-- BOTÓN DEVOLVER --}}
                 @if($p->estado == 'prestado')
                 <form action="{{ route('prestamos.update',$p->id) }}" method="POST" style="display:inline;">
                     @csrf
@@ -60,7 +62,7 @@
                 </form>
                 @endif
 
-                {{-- ❌ ELIMINAR --}}
+                {{-- ELIMINAR --}}
                 <form action="{{ route('prestamos.destroy',$p->id) }}" method="POST" style="display:inline;">
                     @csrf
                     @method('DELETE')

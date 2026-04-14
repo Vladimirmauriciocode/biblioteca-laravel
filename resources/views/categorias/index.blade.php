@@ -2,7 +2,7 @@
 
 @section('content')
 
-<h2>📂 Categorías</h2>
+<h2>Categorías</h2>
 
 <a href="{{ route('categorias.create') }}" class="btn btn-success mb-3">Nueva Categoría</a>
 

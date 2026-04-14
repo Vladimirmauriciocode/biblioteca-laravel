@@ -10,14 +10,18 @@ class Libro extends Model
 
     // Campos que se pueden guardar desde formularios
     protected $fillable = [
-        'titulo',
-        'autor',
-        'editorial',
-        'anio_publicacion',
-        'stock',
-        'categoria_id'
-    ];
+    'titulo',
+    'editorial',
+    'anio_publicacion',
+    'stock',
+    'categoria_id',
+    'autor_id'
+];
 
+public function autor()
+{
+    return $this->belongsTo(Autor::class);
+}
     // RELACIÓN: un libro pertenece a una categoría
     public function categoria()
     {

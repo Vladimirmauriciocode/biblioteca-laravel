@@ -2,11 +2,11 @@
 
 @section('content')
 
-<h2 class="mb-4">📊 Dashboard</h2>
+<h2 class="mb-4">Dashboard</h2>
 
 <div class="row">
 
-    {{-- 📚 TOTAL LIBROS --}}
+    {{-- TOTAL LIBROS --}}
     <div class="col-md-3">
         <div class="card text-white bg-primary mb-3 shadow">
             <div class="card-body">
@@ -16,7 +16,7 @@
         </div>
     </div>
 
-    {{-- 📖 PRÉSTAMOS --}}
+    {{--  PRÉSTAMOS --}}
     <div class="col-md-3">
         <div class="card text-white bg-success mb-3 shadow">
             <div class="card-body">
@@ -36,7 +36,7 @@
         </div>
     </div>
 
-    {{-- 📌 RESERVAS --}}
+    {{--  RESERVAS --}}
     <div class="col-md-3">
         <div class="card text-white bg-warning mb-3 shadow">
             <div class="card-body">
@@ -50,7 +50,7 @@
 
 <div class="row">
 
-    {{-- ⚠️ LIBROS SIN STOCK --}}
+    {{-- LIBROS SIN STOCK --}}
     <div class="col-md-4">
         <div class="card text-white bg-danger mb-3 shadow">
             <div class="card-body">
@@ -64,19 +64,19 @@
 
 @if($sinStock > 0)
     <div class="alert alert-danger">
-        ⚠️ Hay libros sin stock disponibles
+         Hay libros sin stock disponibles
     </div>
 @endif
 
 @if($reservas > 0)
     <div class="alert alert-warning">
-        📌 Hay usuarios esperando libros (reservas activas)
+            Hay usuarios esperando libros (reservas activas)
     </div>
 @endif
 
 @if($sinStock > 0)
     <div class="alert alert-danger">
-        ⚠️ Existen libros sin stock disponibles
+             Existen libros sin stock disponibles
     </div>
 @endif
 

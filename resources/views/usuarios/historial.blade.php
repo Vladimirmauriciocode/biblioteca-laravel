@@ -6,8 +6,8 @@
 
 <hr>
 
-{{-- 📚 PRÉSTAMOS --}}
-<h4>📖 Préstamos</h4>
+{{-- PRÉSTAMOS --}}
+<h4>Préstamos</h4>
 
 <table class="table table-bordered">
 <tr>
@@ -36,8 +36,8 @@
 
 <hr>
 
-{{-- 📌 RESERVAS --}}
-<h4>📌 Reservas</h4>
+{{-- RESERVAS --}}
+<h4>Reservas</h4>
 
 <table class="table table-bordered">
 <tr>

@@ -13,21 +13,37 @@
     <div class="container">
         <a class="navbar-brand">📚 Biblioteca</a>
 
-        <div>
+        <div class="d-flex gap-2">
+
             <a href="/dashboard" class="btn btn-light">Dashboard</a>
-            <a href="/libros" class="btn btn-light">Libros</a>
-            <a href="/prestamos" class="btn btn-light">Préstamos</a>
-            <a href="/categorias" class="btn btn-light">Categorías</a> 
+
+            @if(auth()->user()->isAdmin())
+                <a href="/libros" class="btn btn-light">Libros</a>
+                <a href="/categorias" class="btn btn-light">Categorías</a>
+                <a href="/prestamos" class="btn btn-light">Gestión</a>
+            @else
+                <a href="/catalogo" class="btn btn-light">Catálogo</a>
+                <a href="/mis-prestamos" class="btn btn-light">Mis Préstamos</a>
+            @endif
+
             <a href="/reservas" class="btn btn-light">Reservas</a>
+
+            {{-- BOTÓN LOGOUT --}}
+            <form action="{{ route('logout') }}" method="POST">
+                @csrf
+                <button class="btn btn-danger">
+                    Cerrar sesión
+                </button>
+            </form>
+
         </div>
     </div>
 </nav>
-
 <div class="container mt-4"> 
 
 @yield('content')
 
-    {{-- ✅ MENSAJES GENERALES --}}
+    {{-- MENSAJES GENERALES --}}
 @if(session('success'))
     <div class="alert alert-success">
         {{ session('success') }}

@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\Auth;
 
 class ReservaController extends Controller
 {
-    // 📋 LISTAR RESERVAS
+    // LISTAR RESERVAS
     public function index()
     {
         $reservas = Reserva::with(['user','libro'])->get();
@@ -17,7 +17,7 @@ class ReservaController extends Controller
         return view('reservas.index', compact('reservas'));
     }
 
-    // 📝 FORMULARIO
+    //FORMULARIO
     public function create()
     {
         $libros = Libro::all();
@@ -25,14 +25,14 @@ class ReservaController extends Controller
         return view('reservas.create', compact('libros'));
     }
 
-    // 💾 GUARDAR RESERVA
+    //GUARDAR RESERVA
     public function store(Request $request)
     {
         $request->validate([
             'libro_id' => 'required|exists:libros,id'
         ]);
 
-        // 🚫 EVITAR DUPLICADOS
+        // EVITAR DUPLICADOS
         $existe = Reserva::where('user_id', Auth::id())
             ->where('libro_id', $request->libro_id)
             ->where('estado', 'activa')
@@ -53,7 +53,7 @@ class ReservaController extends Controller
     ->with('success', 'Reserva realizada correctamente. Se te notificará cuando esté disponible.');
     }
 
-    // ❌ CANCELAR RESERVA
+    // CANCELAR RESERVA
     public function destroy($id)
     {
         $reserva = Reserva::findOrFail($id);

@@ -14,7 +14,7 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
-        'role' // 👈 IMPORTANTE AGREGAR
+        'role' // IMPORTANTE AGREGAR
     ];
 
     protected $hidden = [
@@ -30,7 +30,7 @@ class User extends Authenticatable
         ];
     }
 
-    // ✅ SOLO ESTO VA AQUÍ
+    //SOLO ESTO VA AQUÍ
     public function isAdmin()
     {
         return $this->role === 'admin';
@@ -41,7 +41,7 @@ class User extends Authenticatable
     return $this->hasMany(\App\Models\Reserva::class);
     }   
 
-    // 📚 Un usuario tiene muchos préstamos
+    //Un usuario tiene muchos préstamos
     public function prestamos()
     {
     return $this->hasMany(\App\Models\Prestamo::class);

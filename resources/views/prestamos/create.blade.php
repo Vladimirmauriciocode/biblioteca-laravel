@@ -2,7 +2,7 @@
 
 @section('content')
 
-<h2>📖 Nuevo Préstamo</h2>
+<h2>Nuevo Préstamo</h2>
 
 <form action="{{ route('prestamos.store') }}" method="POST">
     @csrf

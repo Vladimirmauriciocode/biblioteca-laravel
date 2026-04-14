@@ -2,7 +2,7 @@
 
 @section('content')
 
-<h2>📚 Reservas</h2>
+<h2>Reservas</h2>
 
 <a href="{{ route('reservas.create') }}" class="btn btn-primary mb-3">
     Nueva Reserva

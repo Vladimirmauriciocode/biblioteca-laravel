@@ -8,7 +8,7 @@ use App\Http\Controllers\PrestamoController;
 use App\Http\Controllers\ReservaController; 
 use App\Http\Controllers\UserController;
 
-// 👉 REDIRIGE AL LOGIN
+// REDIRIGE AL LOGIN
 Route::get('/', function () {
     return redirect()->route('login');
 });
@@ -16,8 +16,9 @@ Route::get('/', function () {
 
 Route::middleware(['auth'])->group(function () {
 
-    // TODOS PUEDEN VER PRÉSTAMOS
+    // TODOS
     Route::resource('prestamos', PrestamoController::class);
+    Route::resource('reservas', ReservaController::class);
 
     // SOLO ADMIN
     Route::middleware(['admin'])->group(function () {
@@ -25,47 +26,50 @@ Route::middleware(['auth'])->group(function () {
         Route::resource('categorias', CategoriaController::class);
     });
 
-}); 
-
-Route::middleware(['auth'])->group(function () {
-
-    Route::resource('reservas', ReservaController::class);
-
 });
+
 
 require __DIR__.'/auth.php'; 
 
 Route::get('/dashboard', function () {
 
-    // 📊 TOTAL LIBROS
-    $totalLibros = \App\Models\Libro::count();
+    if (auth()->user()->role == 'admin') {
 
-    // 📊 PRÉSTAMOS ACTIVOS
-    $prestamosActivos = \App\Models\Prestamo::where('estado','prestado')->count();
+        $totalLibros = \App\Models\Libro::count();
+        $prestamosActivos = \App\Models\Prestamo::where('estado','prestado')->count();
+        $usuarios = \App\Models\User::count();
+        $reservas = \App\Models\Reserva::where('estado','activa')->count();
+        $sinStock = \App\Models\Libro::where('stock','<=',0)->count();
 
-    // 📊 TOTAL USUARIOS
-    $usuarios = \App\Models\User::count();
+        return view('dashboard_admin', compact(
+            'totalLibros',
+            'prestamosActivos',
+            'usuarios',
+            'reservas',
+            'sinStock'
+        ));
 
-    // 📊 RESERVAS ACTIVAS
-    $reservas = \App\Models\Reserva::where('estado','activa')->count();
+    } else {
 
-    // 📊 LIBROS SIN STOCK
-    $sinStock = \App\Models\Libro::where('stock','<=',0)->count();
+        $misPrestamos = \App\Models\Prestamo::where('user_id', auth()->id())->count();
+        $misReservas = \App\Models\Reserva::where('user_id', auth()->id())->count();
 
-    return view('dashboard', compact(
-        'totalLibros',
-        'prestamosActivos',
-        'usuarios',
-        'reservas',
-        'sinStock'
-    ));
+        return view('dashboard_user', compact('misPrestamos','misReservas'));
+    }
 
-})->middleware(['auth'])->name('dashboard'); 
-
+})->middleware(['auth'])->name('dashboard');
 Route::get('/prestamos-pdf', [PrestamoController::class, 'pdf'])
     ->name('prestamos.pdf')
     ->middleware('auth'); 
 
     Route::get('/usuarios/{id}/historial', [UserController::class, 'historial'])
     ->name('usuarios.historial')
+    ->middleware('auth'); 
+
+    Route::get('/mis-prestamos', [PrestamoController::class, 'misPrestamos'])
+    ->name('mis.prestamos')
+    ->middleware('auth'); 
+
+    Route::get('/catalogo', [LibroController::class, 'catalogo'])
+    ->name('catalogo')
     ->middleware('auth');

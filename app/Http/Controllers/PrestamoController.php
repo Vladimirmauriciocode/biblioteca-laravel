@@ -10,17 +10,30 @@ use App\Models\User;
 use Barryvdh\DomPDF\Facade\Pdf;
 
 class PrestamoController extends Controller
+{ 
+    public function misPrestamos()
 {
-    // 📋 LISTAR PRÉSTAMOS
-    public function index()
-    {
-        // Trae usuario y libro relacionados
-        $prestamos = Prestamo::with(['user','libro'])->get();
+    $prestamos = Prestamo::with('libro')
+        ->where('user_id', auth()->id())
+        ->get();
 
-        return view('prestamos.index', compact('prestamos'));
+    return view('prestamos.mis', compact('prestamos'));
+}
+    // LISTAR PRÉSTAMOS
+    public function index()
+{
+    if (auth()->user()->role == 'admin') {
+        $prestamos = Prestamo::with(['user','libro'])->get();
+    } else {
+        $prestamos = Prestamo::with(['libro'])
+            ->where('user_id', auth()->id())
+            ->get();
     }
 
-    // 📝 FORMULARIO CREAR
+    return view('prestamos.index', compact('prestamos'));
+}
+
+    //  FORMULARIO CREAR
     public function create()
     {
         $usuarios = User::all();
@@ -39,23 +52,23 @@ class PrestamoController extends Controller
 
     $libro = Libro::findOrFail($request->libro_id);
 
-    // 🔴 1. VERIFICAR RESERVAS ACTIVAS
+    // VERIFICAR RESERVAS ACTIVAS
     $reserva = \App\Models\Reserva::where('libro_id', $libro->id)
         ->where('estado', 'activa')
         ->orderBy('fecha_reserva', 'asc') // el más antiguo primero
         ->first();
 
-    // 🔴 SI EXISTE RESERVA Y NO ES DEL USUARIO ACTUAL → BLOQUEAR
+    // SI EXISTE RESERVA Y NO ES DEL USUARIO ACTUAL → BLOQUEAR
     if ($reserva && $reserva->user_id != Auth::id()) {
         return back()->with('error', 'Este libro está reservado por otro usuario');
     }
 
-    // 🔴 2. VALIDAR STOCK
+    // VALIDAR STOCK
     if ($libro->stock <= 0) {
         return back()->with('error', 'No hay stock disponible');
     }
 
-    // 🔴 3. CREAR PRÉSTAMO
+    // CREAR PRÉSTAMO
     Prestamo::create([
         'user_id' => Auth::id(),
         'libro_id' => $libro->id,
@@ -63,10 +76,10 @@ class PrestamoController extends Controller
         'estado' => 'prestado'
     ]);
 
-    // 🔻 REDUCIR STOCK
+    // REDUCIR STOCK
     $libro->decrement('stock');
 
-    // 🔴 4. SI HABÍA RESERVA DEL USUARIO → ELIMINARLA
+    //  SI HABÍA RESERVA DEL USUARIO → ELIMINARLA
     if ($reserva && $reserva->user_id == Auth::id()) {
         $reserva->delete();
     }
@@ -99,24 +112,24 @@ class PrestamoController extends Controller
         'estado' => 'devuelto'
     ]);
 
-    // 🔺 AUMENTAR STOCK
+    // AUMENTAR STOCK
     $prestamo->libro->increment('stock');
 
-    // 🔴 BUSCAR SI HAY RESERVAS PENDIENTES
+    // BUSCAR SI HAY RESERVAS PENDIENTES
     $siguienteReserva = \App\Models\Reserva::where('libro_id', $prestamo->libro_id)
         ->where('estado', 'activa')
         ->orderBy('fecha_reserva', 'asc')
         ->first();
 
     if ($siguienteReserva) {
-        // ⚠️ Aquí luego puedes notificar usuario (fase pro)
+        // Aquí luego puedes notificar usuario 
         session()->flash('info', 'Hay una reserva pendiente para este libro');
     }
 
     return redirect()->route('prestamos.index')
         ->with('success','Libro devuelto correctamente'); 
 
-        // 🔔 NOTIFICACIÓN SI HAY RESERVA
+        // NOTIFICACIÓN SI HAY RESERVA
 if ($siguienteReserva) {
 
     session()->flash(
@@ -134,16 +147,16 @@ if ($siguienteReserva) {
         return redirect()->route('prestamos.index');
     } 
 
-    // 📄 GENERAR PDF DE PRÉSTAMOS
+    // GENERAR PDF DE PRÉSTAMOS
 public function pdf()
 {
-    // 📊 Traer datos con relaciones
+    // Traer datos con relaciones
     $prestamos = \App\Models\Prestamo::with(['user','libro'])->get();
 
-    // 📄 Cargar vista PDF
+    // Cargar vista PDF
     $pdf = Pdf::loadView('prestamos.pdf', compact('prestamos'));
 
-    // ⬇️ Descargar archivo
+    // Descargar archivo
     return $pdf->download('reporte_prestamos.pdf');
 }
 }

@@ -7,16 +7,16 @@ use App\Models\User;
 
 class UserController extends Controller
 {
-    // 📊 HISTORIAL DE USUARIO
+    // HISTORIAL DE USUARIO
     public function historial($id)
     {
-        // 🔍 Buscar usuario
+        // Buscar usuario
         $usuario = User::findOrFail($id);
 
-        // 📚 Préstamos del usuario
+        // Préstamos del usuario
         $prestamos = $usuario->prestamos()->with('libro')->get();
 
-        // 📌 Reservas del usuario
+        // Reservas del usuario
         $reservas = $usuario->reservas()->with('libro')->get();
 
         return view('usuarios.historial', compact('usuario','prestamos','reservas'));
